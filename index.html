@@ -2,108 +2,257 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Udhayasree| Portfolio</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Udhaya Sree Diddi | AI Enthusiast & Data Analyst</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />
   <style>
+    :root {
+      --bg-1: #0a0a1f;
+      --bg-2: #120c2e;
+      --neon-pink: #ff2e97;
+      --neon-purple: #8b5cf6;
+      --neon-blue: #22d3ee;
+      --neon-green: #39ff88;
+      --neon-yellow: #fde047;
+      --glass: rgba(255, 255, 255, 0.06);
+      --glass-border: rgba(255, 255, 255, 0.12);
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: 'Segoe UI', sans-serif;
-      background: linear-gradient(-45deg, #6a11cb, #2575fc, #ff6a00, #fbc531);
-      background-size: 400% 400%;
-      animation: gradientBG 15s ease infinite;
-      color: white;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      color: #f1f5f9;
+      background: radial-gradient(circle at 20% 10%, #2a1b5e 0%, transparent 40%),
+                  radial-gradient(circle at 80% 30%, #0e3a4a 0%, transparent 40%),
+                  linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      background-attachment: fixed;
+      overflow-x: hidden;
       scroll-behavior: smooth;
     }
-    @keyframes gradientBG {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
+    .gradient-text {
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-yellow), var(--neon-blue), var(--neon-pink));
+      background-size: 300% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shine 6s linear infinite;
     }
-    nav {
-      background-color: rgba(0, 0, 0, 0.7);
+    @keyframes shine { to { background-position: 300% center; } }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(10, 10, 31, 0.75) !important;
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
     }
+    .navbar-brand { font-weight: 800; letter-spacing: 1px; }
+    .nav-link { color: #cbd5e1 !important; font-weight: 500; position: relative; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; bottom: -4px; height: 2px; width: 0;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .nav-link:hover { color: #fff !important; }
+
+    /* Hero */
     .hero {
-      padding: 100px 20px;
-      text-align: center;
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 120px 20px 80px;
     }
-    .hero img {
-      width: 200px;
-      height: 200px;
-      border-radius: 50%;
-      border: 5px solid #fff;
-      margin-bottom: 20px;
+    .hero-photo {
+      width: 210px; height: 210px; border-radius: 50%; object-fit: cover;
+      border: 4px solid transparent;
+      background: linear-gradient(var(--bg-1), var(--bg-1)) padding-box,
+                  linear-gradient(135deg, var(--neon-pink), var(--neon-blue)) border-box;
+      box-shadow: 0 0 40px rgba(255, 46, 151, 0.45), 0 0 80px rgba(34, 211, 238, 0.25);
+      animation: float 4s ease-in-out infinite;
+      margin-bottom: 28px;
     }
-    .section {
-      padding: 60px 20px;
-      background-color: rgba(255, 255, 255, 0.1);
-      border-radius: 20px;
-      margin: 30px auto;
-      width: 95%;
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+    .hero h1 { font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 800; }
+    .typed {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--neon-yellow);
+      font-weight: 600; min-height: 2em;
     }
-    .project-card {
-      background-color: #ffffff10;
-      backdrop-filter: blur(10px);
-      border-radius: 15px;
-      overflow: hidden;
-      transition: transform 0.3s ease;
-      color: white;
+    .typed::after {
+      content: "|"; margin-left: 4px; color: var(--neon-pink);
+      animation: blink 0.8s steps(2, start) infinite;
     }
-    .project-card:hover {
-      transform: translateY(-5px);
+    @keyframes blink { to { visibility: hidden; } }
+
+    .btn-hype {
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple), var(--neon-blue));
+      background-size: 200% auto; border: none; color: #fff; font-weight: 600;
+      padding: 12px 28px; border-radius: 50px;
+      box-shadow: 0 8px 25px rgba(139, 92, 246, 0.4);
+      transition: background-position 0.5s ease, transform 0.3s ease;
     }
-    .project-card img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
+    .btn-hype:hover { background-position: right center; color: #fff; transform: translateY(-3px); }
+    .btn-ghost {
+      border: 2px solid var(--neon-blue); color: var(--neon-blue);
+      border-radius: 50px; padding: 10px 26px; font-weight: 600; background: transparent;
+      transition: all 0.3s ease;
     }
-    footer {
-      text-align: center;
-      padding: 20px 0;
-      background: rgba(0, 0, 0, 0.7);
-      color: white;
+    .btn-ghost:hover { background: var(--neon-blue); color: #0a0a1f; }
+
+    /* Sections */
+    .section { padding: 90px 0; }
+    .section-title {
+      font-size: clamp(1.9rem, 4vw, 2.6rem); font-weight: 800;
+      text-align: center; margin-bottom: 14px;
     }
-    input, textarea {
-      background-color: #ffffff20 !important;
-      border: none;
-      color: white;
+    .section-sub { text-align: center; color: #94a3b8; margin-bottom: 55px; }
+    .section-title .bar {
+      display: block; width: 80px; height: 4px; margin: 12px auto 0;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue)); border-radius: 4px;
     }
-    input::placeholder, textarea::placeholder {
-      color: #ccc;
+
+    /* Glass cards */
+    .glass {
+      background: var(--glass); backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border); border-radius: 20px; padding: 28px;
+      height: 100%; transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
     }
+    .glass:hover {
+      transform: translateY(-8px); border-color: var(--neon-blue);
+      box-shadow: 0 15px 40px rgba(34, 211, 238, 0.2);
+    }
+    .stat { text-align: center; padding: 22px 10px; }
+    .stat i { font-size: 2rem; }
+    .stat h3 { font-weight: 800; margin: 8px 0 4px; }
+    .stat p { color: #94a3b8; margin: 0; font-size: 0.9rem; }
+
+    /* Timeline */
+    .timeline { position: relative; max-width: 860px; margin: 0 auto; padding-left: 35px; }
+    .timeline::before {
+      content: ""; position: absolute; left: 10px; top: 0; bottom: 0; width: 3px;
+      background: linear-gradient(var(--neon-pink), var(--neon-purple), var(--neon-blue));
+      border-radius: 3px;
+    }
+    .timeline-item { position: relative; margin-bottom: 40px; }
+    .timeline-item::before {
+      content: ""; position: absolute; left: -33px; top: 28px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: var(--neon-yellow); border: 4px solid var(--bg-1);
+      box-shadow: 0 0 12px var(--neon-yellow);
+    }
+    .badge-date {
+      display: inline-block; font-size: 0.8rem; font-weight: 700;
+      padding: 5px 14px; border-radius: 30px; margin-bottom: 12px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple));
+    }
+    .role-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 4px; }
+    .org { color: var(--neon-blue); font-weight: 600; margin-bottom: 14px; }
+    .timeline ul { padding-left: 18px; margin: 0; }
+    .timeline li { color: #cbd5e1; margin-bottom: 8px; line-height: 1.6; }
+
+    /* Tags */
+    .tag {
+      display: inline-block; font-size: 0.82rem; font-weight: 600;
+      padding: 6px 14px; margin: 4px; border-radius: 30px;
+      background: rgba(34, 211, 238, 0.12); color: var(--neon-blue);
+      border: 1px solid rgba(34, 211, 238, 0.35); transition: all 0.3s ease;
+    }
+    .tag:hover { background: var(--neon-blue); color: #0a0a1f; }
+    .tag.pink { background: rgba(255, 46, 151, 0.12); color: var(--neon-pink); border-color: rgba(255, 46, 151, 0.4); }
+    .tag.pink:hover { background: var(--neon-pink); color: #fff; }
+    .tag.green { background: rgba(57, 255, 136, 0.12); color: var(--neon-green); border-color: rgba(57, 255, 136, 0.4); }
+    .tag.green:hover { background: var(--neon-green); color: #0a0a1f; }
+
+    /* Skill bars */
+    .skill-name { display: flex; justify-content: space-between; font-weight: 600; margin-bottom: 6px; }
+    .bar-track { height: 10px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+    .bar-fill {
+      height: 100%; width: 0; border-radius: 10px;
+      background: linear-gradient(90deg, var(--neon-pink), var(--neon-purple), var(--neon-blue));
+      transition: width 1.5s ease;
+    }
+
+    /* Projects */
+    .project-img {
+      height: 170px; border-radius: 14px; margin-bottom: 18px;
+      background-size: cover; background-position: center; position: relative; overflow: hidden;
+    }
+    .project-img::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(transparent, rgba(10,10,31,0.7));
+    }
+    .project-card h4 { font-weight: 700; margin-bottom: 10px; }
+    .project-card p { color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; }
+
+    /* Certs */
+    .cert { display: flex; gap: 15px; align-items: flex-start; }
+    .cert i { font-size: 1.8rem; color: var(--neon-yellow); flex-shrink: 0; }
+
+    /* Contact */
+    .contact-card {
+      display: flex; flex-direction: column; align-items: center; text-align: center;
+      gap: 12px; text-decoration: none; color: #fff;
+    }
+    .contact-card .icon-circle {
+      width: 75px; height: 75px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.9rem;
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
+      box-shadow: 0 0 25px rgba(255, 46, 151, 0.35); transition: transform 0.3s ease;
+    }
+    .contact-card:hover .icon-circle { transform: scale(1.12) rotate(6deg); }
+    .contact-card small { color: #94a3b8; word-break: break-all; }
+    .contact-card:hover { color: var(--neon-blue); }
+
     .social-icons a {
-      color: white;
-      margin: 0 15px;
-      font-size: 2rem;
-      display: inline-block;
-      border: 2px solid white;
-      border-radius: 50%;
-      width: 50px;
-      height: 50px;
-      line-height: 46px;
-      text-align: center;
-      transition: transform 0.3s ease, background 0.3s ease;
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      width: 52px; height: 52px; margin: 0 8px; border-radius: 50%;
+      border: 2px solid var(--glass-border); background: var(--glass);
+      font-size: 1.4rem; transition: all 0.3s ease; text-decoration: none;
     }
     .social-icons a:hover {
-      background: white;
-      color: black;
-      transform: scale(1.1);
+      background: linear-gradient(135deg, var(--neon-pink), var(--neon-blue));
+      border-color: transparent; transform: translateY(-4px) scale(1.08);
+    }
+
+    form input, form textarea {
+      background: rgba(255,255,255,0.07) !important;
+      border: 1px solid var(--glass-border) !important;
+      color: #fff !important; border-radius: 12px !important; padding: 12px 16px;
+    }
+    form input:focus, form textarea:focus {
+      border-color: var(--neon-pink) !important;
+      box-shadow: 0 0 0 3px rgba(255, 46, 151, 0.2) !important;
+    }
+    form input::placeholder, form textarea::placeholder { color: #94a3b8; }
+
+    footer {
+      text-align: center; padding: 28px 0;
+      background: rgba(0,0,0,0.4); border-top: 1px solid var(--glass-border); color: #94a3b8;
+    }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 576px) {
+      .hero-photo { width: 160px; height: 160px; }
+      .section { padding: 60px 0; }
+      .timeline { padding-left: 25px; }
     }
   </style>
 </head>
 <body>
 
+  <!-- Navbar -->
   <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
     <div class="container">
-      <a class="navbar-brand" href="#">Udhayasree</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <a class="navbar-brand gradient-text" href="#hero">UDHAYA SREE</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-        <ul class="navbar-nav">
-          <li class="nav-item"><a class="nav-link" href="#hero">Home</a></li>
+        <ul class="navbar-nav gap-lg-2">
           <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
           <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
           <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
         </ul>
@@ -111,129 +260,292 @@
     </div>
   </nav>
 
+  <!-- Hero -->
   <section id="hero" class="hero">
-    <img src="self.jpg.jpeg" alt="Udhayasree" />
-<br><br>
-
-    <a href="self.jpg.jpeg" download class="btn btn-primary">
-        Download Photo
-    </a>
-    <h1>Hello, I'm <strong>udhayasree</strong></h1>
-    <p class="lead">Creative Python Full Stack Developer</p>
-    <a href="#projects" class="btn btn-outline-light mt-3">See My Work</a>
-  </section>
-
-  <section id="about" class="section text-center">
-    <div class="container">
-      <h2>About Me</h2>
-      <p>
-        I'm a passionate and goal-oriented Python Full Stack Developer with hands-on experience
-        in developing responsive and user-friendly web applications. I specialize in Python, Django, HTML, CSS,
-        JavaScript, and Bootstrap, and have also worked with machine learning models for real-world problems.
-        I enjoy transforming complex problems into elegant, functional solutions and love continuous learning.
-      </p>
-
-      <h4 class="mt-4 mb-3">Skillset</h4>
-      <div class="text-start mx-auto" style="max-width: 600px;">
-        <p class="mb-1">Python <span class="float-end">90%</span></p>
-        <div class="progress mb-3"><div class="progress-bar bg-success" style="width: 90%">90%</div></div>
-
-        <p class="mb-1">Html <span class="float-end">85%</span></p>
-        <div class="progress mb-3"><div class="progress-bar bg-info" style="width: 85%">85%</div></div>
-
-        <p class="mb-1">CSS <span class="float-end">95%</span></p>
-        <div class="progress mb-3"><div class="progress-bar bg-warning text-dark" style="width: 95%">95%</div></div>
-
-        <p class="mb-1">JavaScript <span class="float-end">75%</span></p>
-        <div class="progress mb-3"><div class="progress-bar bg-danger" style="width: 75%">75%</div></div>
-
-        <p class="mb-1">Bootstrap <span class="float-end">90%</span></p>
-        <div class="progress mb-3"><div class="progress-bar bg-primary" style="width: 90%">90%</div></div>
-
-        <p class="mb-1">jQuery <span class="float-end">70%</span></p>
-        <div class="progress mb-3"><div class="progress-bar bg-secondary" style="width: 70%">70%</div></div>
-
-        <p class="mb-1">Django<span class="float-end">75%</span></p>
-        <div class="progress mb-3"><div class="progress-bar bg-warning" style="width: 75%">75%</div></div>
+    <div>
+      <img src="self.jpg.jpeg" alt="Udhaya Sree Diddi" class="hero-photo" />
+      <h1>Hi, I'm <span class="gradient-text">Udhaya Sree Diddi</span></h1>
+      <div class="typed mt-3" id="typed"></div>
+      <p class="mt-3 mb-4 text-secondary"><i class="bi bi-geo-alt-fill"></i> Tirupati, Andhra Pradesh, India</p>
+      <div class="d-flex flex-wrap justify-content-center gap-3">
+        <a href="#projects" class="btn btn-hype">Explore My Work</a>
+        <a href="#contact" class="btn btn-ghost">Let's Connect</a>
       </div>
     </div>
   </section>
 
+  <!-- About -->
+  <section id="about" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">About <span class="gradient-text">Me</span><span class="bar"></span></h2>
+      <p class="section-sub reveal">Turning data and ideas into intelligent, practical solutions</p>
+      <div class="row g-4 align-items-center">
+        <div class="col-lg-7 reveal">
+          <div class="glass">
+            <p class="fs-5 mb-0" style="line-height:1.8;">
+              I am an <strong>Artificial Intelligence</strong> professional with hands-on experience in Machine Learning and
+              Generative AI. I build with <strong>Python, LLMs, prompt engineering, RAG and AI agents</strong>, and I work as a
+              <strong>Data Analyst</strong> creating Power BI dashboards and SQL-driven insights that help teams make faster decisions.
+            </p>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <div class="row g-3">
+            <div class="col-6 reveal"><div class="glass stat"><i class="bi bi-cpu-fill" style="color:var(--neon-pink)"></i><h3>GenAI</h3><p>LLMs &amp; Agents</p></div></div>
+            <div class="col-6 reveal"><div class="glass stat"><i class="bi bi-bar-chart-fill" style="color:var(--neon-yellow)"></i><h3>Power BI</h3><p>Dashboards &amp; DAX</p></div></div>
+            <div class="col-6 reveal"><div class="glass stat"><i class="bi bi-database-fill" style="color:var(--neon-blue)"></i><h3>SQL</h3><p>Data Analysis</p></div></div>
+            <div class="col-6 reveal"><div class="glass stat"><i class="bi bi-shield-check" style="color:var(--neon-green)"></i><h3>96%</h3><p>Peak ML Accuracy</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience -->
+  <section id="experience" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Professional <span class="gradient-text">Experience</span><span class="bar"></span></h2>
+      <p class="section-sub reveal">Where I have built and learned</p>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <span class="badge-date">JAN 2025 – JUN 2026</span>
+          <div class="glass">
+            <div class="role-title">Artificial Intelligence &amp; Machine Learning Intern</div>
+            <div class="org">Slash Mark</div>
+            <ul>
+              <li>Explored <strong>Generative AI, prompt engineering, LLM integration and AI agents</strong> using Google Gemini and OpenAI models.</li>
+              <li>Built hands-on knowledge of <strong>LangChain, RAG, chatbot development and API integration</strong> for LLM-powered applications.</li>
+              <li>Strengthened <strong>Python, SQL, Machine Learning and data analysis</strong> skills through practical exploration of AI concepts and tools.</li>
+              <li>Developed structured problem-solving, documentation and communication skills, with awareness of business processes, data governance and AI/model controls.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <span class="badge-date">18 AUG 2026 – PRESENT</span>
+          <div class="glass">
+            <div class="role-title">Data Analyst</div>
+            <div class="org">JP Carrer Services Pvt. Ltd.</div>
+            <ul>
+              <li>Develop interactive <strong>Power BI dashboards and reports</strong> using DAX, data modelling and KPI reporting to deliver business insights.</li>
+              <li>Perform <strong>SQL and Excel</strong> based data extraction, cleaning, validation and analysis.</li>
+              <li>Contribute to analytics projects across <strong>healthcare, e-commerce, telecom and infrastructure</strong> domains.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Technical <span class="gradient-text">Skills</span><span class="bar"></span></h2>
+      <p class="section-sub reveal">Tools I use to build, analyze and automate</p>
+      <div class="row g-4">
+        <div class="col-lg-6 reveal">
+          <div class="glass">
+            <h5 class="mb-4 fw-bold" style="color:var(--neon-pink)"><i class="bi bi-robot"></i> AI &amp; Generative AI</h5>
+            <div class="skill-name"><span>Generative AI &amp; LLMs</span><span>90%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="90%"></div></div>
+            <div class="skill-name"><span>RAG &amp; LangChain</span><span>80%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="80%"></div></div>
+            <div class="skill-name"><span>Machine Learning</span><span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
+            <div class="mt-3">
+              <span class="tag pink">Prompt Engineering</span><span class="tag pink">AI Agents</span>
+              <span class="tag pink">Chatbot Development</span><span class="tag pink">Google Gemini</span>
+              <span class="tag pink">OpenAI / GPT</span><span class="tag pink">Anthropic Claude</span>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="glass">
+            <h5 class="mb-4 fw-bold" style="color:var(--neon-blue)"><i class="bi bi-graph-up-arrow"></i> Data &amp; Programming</h5>
+            <div class="skill-name"><span>Python</span><span>90%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="90%"></div></div>
+            <div class="skill-name"><span>SQL &amp; Excel</span><span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
+            <div class="skill-name"><span>Power BI &amp; DAX</span><span>85%</span></div>
+            <div class="bar-track"><div class="bar-fill" data-width="85%"></div></div>
+            <div class="mt-3">
+              <span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Data Modelling</span>
+              <span class="tag">Jupyter Notebook</span><span class="tag">HTML5</span><span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">Bootstrap</span>
+              <span class="tag">GitHub</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
   <section id="projects" class="section">
     <div class="container">
-      <h2 class="text-center mb-5">Projects</h2>
-      <div class="row justify-content-center">
-
-        <!-- Pizza Website -->
-        <div class="col-md-6 col-lg-4 mb-4">
-          <div class="project-card p-3">
-            <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?crop=faces%2Cedges&h=630&w=1200&auto=format&fit=crop&q=60" alt="Pizza Website" />
-            <h5 class="mt-3">Pizza Website</h5>
-            <p>Online pizza ordering website with responsive design and cart features.</p>
-            <a href="https://github.com/lahithasree/pizza-website" class="btn btn-outline-light btn-sm" target="_blank">View Code</a>
+      <h2 class="section-title reveal">Featured <span class="gradient-text">Projects</span><span class="bar"></span></h2>
+      <p class="section-sub reveal">Some of the things I have built</p>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="glass project-card">
+            <div class="project-img" style="background-image:url('https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=900&q=60');"></div>
+            <h4>Adaptive Neuro-Defense for IoT</h4>
+            <p>Multi-class intrusion detection for 11 cyber threat types using RT-IoT2022. Processed 123K+ records, applied SMOTE-Tomek, compared CNN, GRU and Random Forest, and reached <strong>96% peak accuracy</strong> with a Stacking Classifier. Deployed with Flask and MySQL.</p>
+            <div class="mb-3"><span class="tag pink">Python</span><span class="tag pink">Flask</span><span class="tag pink">MySQL</span><span class="tag pink">Machine Learning</span></div>
+            <a href="https://github.com/udhayas6564" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="bi bi-github"></i> View Code</a>
           </div>
         </div>
-
-        <!-- Solar System Simulation -->
-        <div class="col-md-6 col-lg-4 mb-4">
-          <div class="project-card p-3">
-            <img src="https://c8.alamy.com/comp/M0Y75B/sun-and-planets-of-the-solar-system-3d-rendering-M0Y75B.jpg" alt="Solar System Simulation" />
-            <h5 class="mt-3 text-white">Solar System Simulation</h5>
-            <p>A creative website showcasing advanced CSS animations and responsive layouts.</p>
-            <a href="https://github.com/lahithasree/css-animation-project" class="btn btn-outline-light btn-sm" target="_blank">View Code</a>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="glass project-card">
+            <div class="project-img" style="background-image:url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=60');"></div>
+            <h4>Responsive Pizza Website</h4>
+            <p>A responsive website with interactive design, smooth navigation and a clean, modern layout.</p>
+            <div class="mb-3"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span></div>
+            <a href="https://github.com/udhayas6564" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="bi bi-github"></i> View Code</a>
           </div>
         </div>
-
-        <!-- Heart Disease Prediction -->
-        <div class="col-md-6 col-lg-4 mb-4">
-          <div class="project-card p-3">
-            <img src="https://file.the-yuan.com/KUpload/image/20230116/20230116084737_9201.png" alt="Heart Disease Prediction" />
-            <h5 class="mt-3 text-white">Heart Disease Prediction</h5>
-            <p>Machine learning model to predict the risk of heart disease using medical data.</p>
-            <a href="https://github.com/lahithasree/heart-disease-prediction" class="btn btn-outline-light btn-sm" target="_blank">View Code</a>
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="glass project-card">
+            <div class="project-img" style="background-image:url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=900&q=60');"></div>
+            <h4>Heart Disease Prediction</h4>
+            <p>Machine learning model that predicts heart disease risk from medical data.</p>
+            <div class="mb-3"><span class="tag green">Python</span><span class="tag green">Machine Learning</span></div>
+            <a href="https://github.com/udhayas6564" target="_blank" rel="noopener" class="btn btn-ghost btn-sm"><i class="bi bi-github"></i> View Code</a>
           </div>
         </div>
-
       </div>
     </div>
   </section>
 
+  <!-- Education & Certifications -->
+  <section id="education" class="section">
+    <div class="container">
+      <h2 class="section-title reveal">Education &amp; <span class="gradient-text">Certifications</span><span class="bar"></span></h2>
+      <p class="section-sub reveal">Learning that never stops</p>
+      <div class="row g-4">
+        <div class="col-lg-6 reveal">
+          <div class="glass">
+            <h5 class="fw-bold mb-3" style="color:var(--neon-yellow)"><i class="bi bi-mortarboard-fill"></i> Education</h5>
+            <p class="mb-1 fw-bold">B.Tech – Computer Science &amp; Engineering</p>
+            <p class="mb-1 text-secondary">Siddhartha Institute of Engineering and Technology, Puttur</p>
+            <p class="mb-4"><span class="tag">2022 – 2026</span><span class="tag">CGPA: 8.5</span></p>
+            <p class="mb-1 fw-bold">Intermediate (MPC)</p>
+            <p class="mb-0 text-secondary">Narayana Junior College, Tirupati · 2020 – 2022</p>
+          </div>
+        </div>
+        <div class="col-lg-6 reveal">
+          <div class="glass">
+            <h5 class="fw-bold mb-3" style="color:var(--neon-yellow)"><i class="bi bi-award-fill"></i> Certifications</h5>
+            <div class="cert mb-3"><i class="bi bi-patch-check-fill"></i><div><strong>AI &amp; Machine Learning</strong><br><span class="text-secondary">Slash Mark: Internship in AI and Machine Learning</span></div></div>
+            <div class="cert mb-3"><i class="bi bi-patch-check-fill"></i><div><strong>Python Full Stack</strong><br><span class="text-secondary">Think Champ Pvt. Ltd.: Python, Django, HTML, CSS, SQL</span></div></div>
+            <div class="cert"><i class="bi bi-patch-check-fill"></i><div><strong>Web Development</strong><br><span class="text-secondary">Campalin Innovations: Project-based front-end and back-end training</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
   <section id="contact" class="section">
     <div class="container">
-      <h2 class="text-center mb-4">Contact Me</h2>
-      <form id="contactForm" class="row g-3 justify-content-center">
-        <div class="col-md-5">
-          <input type="text" class="form-control" placeholder="Your Name" required>
+      <h2 class="section-title reveal">Let's <span class="gradient-text">Connect</span><span class="bar"></span></h2>
+      <p class="section-sub reveal">Open to AI, analytics and data opportunities</p>
+
+      <div class="row g-4 justify-content-center text-center mb-5">
+        <div class="col-6 col-md-3 reveal">
+          <a href="tel:+918341526564" class="contact-card">
+            <div class="icon-circle"><i class="bi bi-telephone-fill"></i></div>
+            <strong>Call</strong><small>+91 83415 26564</small>
+          </a>
         </div>
-        <div class="col-md-5">
-          <input type="email" class="form-control" placeholder="Your Email" required>
+        <div class="col-6 col-md-3 reveal">
+          <a href="https://wa.me/918341526564" target="_blank" rel="noopener" class="contact-card">
+            <div class="icon-circle" style="background:linear-gradient(135deg,#25d366,#128c7e)"><i class="bi bi-whatsapp"></i></div>
+            <strong>WhatsApp</strong><small>Start a chat</small>
+          </a>
         </div>
-        <div class="col-10">
-          <textarea class="form-control" rows="4" placeholder="Your Message" required></textarea>
+        <div class="col-6 col-md-3 reveal">
+          <a href="https://mail.google.com/mail/?view=cm&fs=1&to=udhayaudhayasree996@gmail.com" target="_blank" rel="noopener" class="contact-card">
+            <div class="icon-circle" style="background:linear-gradient(135deg,var(--neon-yellow),#f97316)"><i class="bi bi-envelope-fill"></i></div>
+            <strong>Email</strong><small>udhayaudhayasree996@gmail.com</small>
+          </a>
         </div>
-        <div class="col-12 text-center">
-          <button type="submit" class="btn btn-warning">Send Message</button>
+        <div class="col-6 col-md-3 reveal">
+          <a href="https://www.linkedin.com/in/udhaya-sree-diddi-70b762337" target="_blank" rel="noopener" class="contact-card">
+            <div class="icon-circle" style="background:linear-gradient(135deg,#0a66c2,#22d3ee)"><i class="bi bi-linkedin"></i></div>
+            <strong>LinkedIn</strong><small>Connect with me</small>
+          </a>
         </div>
-      </form>
-      <div class="social-icons text-center mt-4">
-        <a href="https://wa.me/918341526564"><i class="bi bi-whatsapp"></i></a>
-        <a href="https://www.linkedin.com/in/diddi-udhaya-sree-70b762337?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=ios_app"><i    class="bi bi-linkedin"></i></a>
-        <a href="https://github.com/udhayas6564"><i class="bi bi-github"></i></a>
+      </div>
+
+      <div class="row justify-content-center reveal">
+        <div class="col-lg-8">
+          <form id="contactForm" class="glass">
+            <div class="row g-3">
+              <div class="col-md-6"><input type="text" id="senderName" class="form-control" placeholder="Your Name" required /></div>
+              <div class="col-md-6"><input type="email" id="senderEmail" class="form-control" placeholder="Your Email" required /></div>
+              <div class="col-12"><textarea id="senderMessage" class="form-control" rows="4" placeholder="Your Message" required></textarea></div>
+              <div class="col-12 text-center">
+                <button type="submit" class="btn btn-hype">Send via Gmail <i class="bi bi-send-fill ms-1"></i></button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="social-icons text-center mt-5">
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=udhayaudhayasree996@gmail.com" target="_blank" rel="noopener" title="Email (Gmail)"><i class="bi bi-envelope-fill"></i></a>
+        <a href="https://www.linkedin.com/in/udhaya-sree-diddi-70b762337" target="_blank" rel="noopener" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
+        <a href="https://github.com/udhayas6564" target="_blank" rel="noopener" title="GitHub"><i class="bi bi-github"></i></a>
+        <a href="https://udhaya6564.github.io/Newportfolio/" target="_blank" rel="noopener" title="Portfolio"><i class="bi bi-globe2"></i></a>
+        <a href="https://wa.me/918341526564" target="_blank" rel="noopener" title="WhatsApp"><i class="bi bi-whatsapp"></i></a>
       </div>
     </div>
   </section>
 
   <footer>
-    <p>&copy; 2026 Udhayasree. Designed with ❤️</p>
+    <p class="mb-0">&copy; 2026 Udhaya Sree Diddi · Built with <span style="color:var(--neon-pink)">♥</span> and AI</p>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <script>
-    document.getElementById("contactForm").addEventListener("submit", function(e) {
+    const EMAIL = "udhayaudhayasree996@gmail.com";
+
+    // Typing effect
+    const roles = ["AI & ML Enthusiast", "Generative AI Builder", "Data Analyst", "Power BI Developer"];
+    let r = 0, c = 0, deleting = false;
+    const typedEl = document.getElementById("typed");
+    function type() {
+      const word = roles[r];
+      typedEl.textContent = word.substring(0, c);
+      if (!deleting && c < word.length) { c++; setTimeout(type, 90); }
+      else if (deleting && c > 0) { c--; setTimeout(type, 45); }
+      else { deleting = !deleting; if (!deleting) r = (r + 1) % roles.length; setTimeout(type, 1200); }
+    }
+    type();
+
+    // Scroll reveal + skill bars
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add("visible");
+          e.target.querySelectorAll(".bar-fill").forEach(b => b.style.width = b.dataset.width);
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Contact form opens Gmail compose with the message filled in
+    document.getElementById("contactForm").addEventListener("submit", function (e) {
       e.preventDefault();
-      alert("Thank you for reaching out! I'll get back to you soon.");
+      const name = document.getElementById("senderName").value.trim();
+      const from = document.getElementById("senderEmail").value.trim();
+      const msg = document.getElementById("senderMessage").value.trim();
+      const subject = encodeURIComponent("Portfolio Contact from " + name);
+      const body = encodeURIComponent(msg + "\n\nFrom: " + name + " <" + from + ">");
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${EMAIL}&su=${subject}&body=${body}`, "_blank", "noopener");
       this.reset();
     });
   </script>
 </body>
-</html>
+</html>s
